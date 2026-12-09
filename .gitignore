@@ -1,4 +1,18 @@
+# Dependencies
+node_modules/
+
+# Python
 venv/
+.venv/
 __pycache__/
 *.pyc
+
+# Secrets
 .env
+
+# Runtime / build output
+uploads/
+dist/
+
+# OS
+.DS_Store
