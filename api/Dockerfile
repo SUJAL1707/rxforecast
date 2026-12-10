@@ -1,6 +1,6 @@
 # Build from the repository root so the sample data is included:
-#   docker build -f api/Dockerfile -t pharma-api .
-#   docker run --rm -p 8000:8000 -e ALLOWED_ORIGINS=http://localhost:5173 pharma-api
+#   docker build -f api/Dockerfile -t rxforecast-api .
+#   docker run --rm -p 8000:8000 -e ALLOWED_ORIGINS=http://localhost:5173 rxforecast-api
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

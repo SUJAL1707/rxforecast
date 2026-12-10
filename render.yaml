@@ -1,18 +1,23 @@
-# Render Blueprint. Free plan, native Python 3.11 runtime, one uvicorn worker.
+# Render Blueprint. Free plan, native Python 3.11 runtime, one uvicorn worker (the default).
+# Native runtimes can read files outside rootDir, so the API loads the sample CSVs from ../data.
 services:
   - type: web
     name: rxforecast-api
     runtime: python
     plan: free
     rootDir: api
+    buildFilter:
+      paths:
+        - api/**
+        - data/**
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.11
       - key: ALLOWED_ORIGINS
-        sync: false # set to the deployed web app's origin
+        sync: false # filled in on the Render dashboard: the Vercel URL, no trailing slash
       - key: OMP_NUM_THREADS
         value: "1"
       - key: OPENBLAS_NUM_THREADS
