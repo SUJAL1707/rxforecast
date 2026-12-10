@@ -5,7 +5,7 @@
 **/.pytest_cache
 .git
 backend
-frontend
+web
 ml-services
 notebooks
 data/saleshourly.csv

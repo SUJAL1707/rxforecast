@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Structure follows web/DESIGN.md (cool blue-gray neutrals, whisper shadows,
+ * 12px button radius, 16px card radius). The accent is our own cobalt, not the reference purple.
+ */
+:root {
+  --background: #f7f7f9;
+  --foreground: #101114;
+  --card: #ffffff;
+  --card-foreground: #101114;
+  --popover: #ffffff;
+  --popover-foreground: #101114;
+  --primary: #2f5bea;
+  --primary-hover: #2449c9;
+  --primary-foreground: #ffffff;
+  --primary-subtle: rgba(47, 91, 234, 0.1);
+  --secondary: rgba(148, 151, 169, 0.1);
+  --secondary-foreground: #101114;
+  --muted: #f0f0f4;
+  --muted-foreground: #5e6178;
+  --subtle-foreground: #8a8da0;
+  --accent: rgba(148, 151, 169, 0.12);
+  --accent-foreground: #101114;
+  --border: #e4e4ea;
+  --input: #dedee5;
+  --ring: rgba(47, 91, 234, 0.45);
+  --success: #149e61;
+  --success-foreground: #026b3f;
+  --success-subtle: rgba(20, 158, 97, 0.14);
+  --destructive: #d03b3b;
+  --destructive-foreground: #a32424;
+  --destructive-subtle: rgba(208, 59, 59, 0.1);
+  --warning-foreground: #8a5a00;
+  --warning-subtle: rgba(234, 160, 0, 0.14);
+
+  --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.03);
+  --shadow-micro: 0 1px 4px rgba(16, 24, 40, 0.04);
+
+  /* Charts: validated categorical palette (dataviz reference), one hue per ATC category. */
+  --chart-grid: #ececf1;
+  --chart-axis: #8a8da0;
+  --chart-history: #3b3e4f;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  /* Sequential blue ramp for the heatmap. */
+  --seq-0: #f1f6fd;
+  --seq-1: #cde2fb;
+  --seq-2: #9ec5f4;
+  --seq-3: #6da7ec;
+  --seq-4: #3987e5;
+  --seq-5: #256abf;
+  --seq-6: #184f95;
+  --seq-7: #0d366b;
+}
+
+.dark {
+  --background: #0b0c0f;
+  --foreground: #ededf0;
+  --card: #121317;
+  --card-foreground: #ededf0;
+  --popover: #16171c;
+  --popover-foreground: #ededf0;
+  --primary: #5b7dff;
+  --primary-hover: #7591ff;
+  --primary-foreground: #ffffff;
+  --primary-subtle: rgba(91, 125, 255, 0.16);
+  --secondary: rgba(148, 151, 169, 0.12);
+  --secondary-foreground: #ededf0;
+  --muted: #1a1b21;
+  --muted-foreground: #a1a4b6;
+  --subtle-foreground: #75788c;
+  --accent: rgba(148, 151, 169, 0.14);
+  --accent-foreground: #ededf0;
+  --border: #23252d;
+  --input: #2b2d36;
+  --ring: rgba(91, 125, 255, 0.5);
+  --success: #2fbf7f;
+  --success-foreground: #4fd69a;
+  --success-subtle: rgba(47, 191, 127, 0.14);
+  --destructive: #e66767;
+  --destructive-foreground: #f08a8a;
+  --destructive-subtle: rgba(230, 103, 103, 0.14);
+  --warning-foreground: #f0b84a;
+  --warning-subtle: rgba(240, 184, 74, 0.14);
+
+  --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --shadow-micro: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+  --chart-grid: #1f2128;
+  --chart-axis: #75788c;
+  --chart-history: #c9cbd6;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #0ca30c;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+  --seq-0: #171a24;
+  --seq-1: #102446;
+  --seq-2: #0d366b;
+  --seq-3: #184f95;
+  --seq-4: #256abf;
+  --seq-5: #3987e5;
+  --seq-6: #6da7ec;
+  --seq-7: #b7d3f6;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-micro: var(--shadow-micro);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--primary-subtle);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .text-display {
+    font-size: clamp(2.25rem, 5vw + 0.5rem, 3.25rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .text-section {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* Recharts: keep focus rings off SVG surfaces, they are keyboard-inaccessible anyway. */
+.recharts-wrapper svg:focus,
+.recharts-surface:focus,
+.recharts-sector:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
