@@ -1,0 +1,23 @@
+# Training environment for the notebooks (Python 3.11).
+# TensorFlow and tf2onnx belong here only. /api never imports them: it runs the exported
+# LSTM with onnxruntime (see CLAUDE.md, rule 4).
+
+tensorflow==2.15.1     # last release on Keras 2; tf2onnx.convert.from_keras does not support Keras 3
+tf2onnx==1.16.1
+onnx==1.16.2
+protobuf==3.20.3       # the version range that both tensorflow 2.15 and tf2onnx 1.16 accept
+numpy==1.26.4          # tensorflow 2.15 needs numpy < 2
+
+# Same versions as api/requirements.txt, because the notebook imports api/app/forecasting
+# and runs the exported model through it.
+onnxruntime==1.23.2
+pandas==2.3.3
+scipy==1.15.3
+
+scikit-learn==1.6.1
+matplotlib==3.10.0
+
+# Running the notebook
+notebook==7.3.2
+ipykernel==6.29.5
+nbconvert==7.16.6

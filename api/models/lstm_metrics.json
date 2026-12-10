@@ -1,0 +1,263 @@
+{
+  "generated_at": "2026-12-10T08:25:11+00:00",
+  "data": "data/saleshourly.csv",
+  "splits": {
+    "train": {
+      "start": "2014-01-02 08:00:00",
+      "end": "2018-01-15 03:00:00",
+      "hours": 35372
+    },
+    "val": {
+      "start": "2018-01-15 04:00:00",
+      "end": "2018-11-26 23:00:00",
+      "hours": 7580
+    },
+    "test": {
+      "start": "2018-11-27 00:00:00",
+      "end": "2019-10-08 19:00:00",
+      "hours": 7580
+    }
+  },
+  "model": {
+    "architecture": "LSTM(64) -> Dense(8, relu) -> Dense(1), shared across products",
+    "seq_len": 168,
+    "parameters": 17425,
+    "epochs_run": 20,
+    "best_epoch": 16,
+    "best_val_loss_scaled_mse": 0.00441144872456789
+  },
+  "baseline": "SeasonalNaive168: value at the same hour one week earlier",
+  "negative_forecasts": "clipped to 0",
+  "test_one_step": [
+    {
+      "product": "M01AB",
+      "model": "LSTM",
+      "mae": 0.30197845712021903,
+      "rmse": 0.5639515442983764,
+      "smape": 139.0972988566646
+    },
+    {
+      "product": "M01AB",
+      "model": "SeasonalNaive168",
+      "mae": 0.3409841688654353,
+      "rmse": 0.7862478779581331,
+      "smape": 51.852327479193164
+    },
+    {
+      "product": "M01AE",
+      "model": "LSTM",
+      "mae": 0.21782401951749916,
+      "rmse": 0.3845163055385966,
+      "smape": 144.90148223821382
+    },
+    {
+      "product": "M01AE",
+      "model": "SeasonalNaive168",
+      "mae": 0.24023113456464382,
+      "rmse": 0.5339990567521044,
+      "smape": 53.79305312864831
+    },
+    {
+      "product": "N02BA",
+      "model": "LSTM",
+      "mae": 0.21131826291926942,
+      "rmse": 0.3850740470167454,
+      "smape": 165.60664632982656
+    },
+    {
+      "product": "N02BA",
+      "model": "SeasonalNaive168",
+      "mae": 0.20815963060686016,
+      "rmse": 0.5363277239157354,
+      "smape": 38.22709112511591
+    },
+    {
+      "product": "N02BE",
+      "model": "LSTM",
+      "mae": 1.1004181684391738,
+      "rmse": 2.103325823767427,
+      "smape": 101.30854282623031
+    },
+    {
+      "product": "N02BE",
+      "model": "SeasonalNaive168",
+      "mae": 1.404147493403694,
+      "rmse": 2.851897282886816,
+      "smape": 68.69248395973588
+    },
+    {
+      "product": "N05B",
+      "model": "LSTM",
+      "mae": 0.4531371444538801,
+      "rmse": 0.7774053615619544,
+      "smape": 138.29413864484275
+    },
+    {
+      "product": "N05B",
+      "model": "SeasonalNaive168",
+      "mae": 0.4996306068601583,
+      "rmse": 1.0539985430539716,
+      "smape": 55.89388248855012
+    },
+    {
+      "product": "N05C",
+      "model": "LSTM",
+      "mae": 0.06699207756572494,
+      "rmse": 0.24338605134698213,
+      "smape": 199.64131135103804
+    },
+    {
+      "product": "N05C",
+      "model": "SeasonalNaive168",
+      "mae": 0.05804749340369393,
+      "rmse": 0.3411141144106059,
+      "smape": 7.66490765171504
+    },
+    {
+      "product": "R03",
+      "model": "LSTM",
+      "mae": 0.5242373332681409,
+      "rmse": 1.4421493631152782,
+      "smape": 186.62626429391474
+    },
+    {
+      "product": "R03",
+      "model": "SeasonalNaive168",
+      "mae": 0.5555189094108179,
+      "rmse": 2.0301547319978606,
+      "smape": 29.414326062577118
+    },
+    {
+      "product": "R06",
+      "model": "LSTM",
+      "mae": 0.22570312307078064,
+      "rmse": 0.41924199156729913,
+      "smape": 159.16749512131258
+    },
+    {
+      "product": "R06",
+      "model": "SeasonalNaive168",
+      "mae": 0.23612269129287597,
+      "rmse": 0.5823277033507076,
+      "smape": 38.166532193053726
+    }
+  ],
+  "test_24h_recursive": {
+    "origins": 315,
+    "horizon": 24,
+    "rows": [
+      {
+        "product": "M01AB",
+        "model": "LSTM",
+        "mae": 0.30374018933049496,
+        "rmse": 0.5650470836701554,
+        "smape": 138.32913837209279
+      },
+      {
+        "product": "M01AB",
+        "model": "SeasonalNaive168",
+        "mae": 0.3410039682539682,
+        "rmse": 0.7864278037278376,
+        "smape": 51.83077278998468
+      },
+      {
+        "product": "M01AE",
+        "model": "LSTM",
+        "mae": 0.21976393090892735,
+        "rmse": 0.38667422380897193,
+        "smape": 144.87817915132172
+      },
+      {
+        "product": "M01AE",
+        "model": "SeasonalNaive168",
+        "mae": 0.2403283068783069,
+        "rmse": 0.5340385149497511,
+        "smape": 53.80308766073468
+      },
+      {
+        "product": "N02BA",
+        "model": "LSTM",
+        "mae": 0.2130787491439654,
+        "rmse": 0.3859479415993517,
+        "smape": 165.9084383605451
+      },
+      {
+        "product": "N02BA",
+        "model": "SeasonalNaive168",
+        "mae": 0.2086309523809524,
+        "rmse": 0.5370046628629103,
+        "smape": 38.275310942907225
+      },
+      {
+        "product": "N02BE",
+        "model": "LSTM",
+        "mae": 1.10772737164114,
+        "rmse": 2.1171953143343774,
+        "smape": 101.61402893651129
+      },
+      {
+        "product": "N02BE",
+        "model": "SeasonalNaive168",
+        "mae": 1.4025314814814813,
+        "rmse": 2.8501968114073484,
+        "smape": 68.66270132347806
+      },
+      {
+        "product": "N05B",
+        "model": "LSTM",
+        "mae": 0.45351546329455683,
+        "rmse": 0.7662740732064185,
+        "smape": 137.6647135205611
+      },
+      {
+        "product": "N05B",
+        "model": "SeasonalNaive168",
+        "mae": 0.49791005291005286,
+        "rmse": 1.0442409460652047,
+        "smape": 55.877980691152736
+      },
+      {
+        "product": "N05C",
+        "model": "LSTM",
+        "mae": 0.0674435829527851,
+        "rmse": 0.24255503306922843,
+        "smape": 199.62713494381018
+      },
+      {
+        "product": "N05C",
+        "model": "SeasonalNaive168",
+        "mae": 0.057539682539682536,
+        "rmse": 0.3390384785641446,
+        "smape": 7.632275132275132
+      },
+      {
+        "product": "R03",
+        "model": "LSTM",
+        "mae": 0.5310287725098835,
+        "rmse": 1.4476627788394494,
+        "smape": 186.72236091994216
+      },
+      {
+        "product": "R03",
+        "model": "SeasonalNaive168",
+        "mae": 0.556062610229365,
+        "rmse": 2.0322200968870328,
+        "smape": 29.395139976322916
+      },
+      {
+        "product": "R06",
+        "model": "LSTM",
+        "mae": 0.22778587641210848,
+        "rmse": 0.42085338888396545,
+        "smape": 159.0238732002904
+      },
+      {
+        "product": "R06",
+        "model": "SeasonalNaive168",
+        "mae": 0.2365489417989418,
+        "rmse": 0.582842208219806,
+        "smape": 38.241046828485075
+      }
+    ]
+  }
+}
