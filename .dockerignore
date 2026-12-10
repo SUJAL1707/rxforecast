@@ -1,0 +1,11 @@
+**/.venv
+**/venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+.git
+backend
+frontend
+ml-services
+notebooks
+data/saleshourly.csv

@@ -1,0 +1,21 @@
+# Render Blueprint. Free plan, native Python 3.11 runtime, one uvicorn worker.
+services:
+  - type: web
+    name: pharma-forecast-api
+    runtime: python
+    plan: free
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ALLOWED_ORIGINS
+        sync: false # set to the deployed web app's origin
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MAX_CONCURRENT_FORECASTS
+        value: "1"
