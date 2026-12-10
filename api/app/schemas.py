@@ -244,3 +244,32 @@ class BenchmarkResponse(BaseModel):
     max_fit_seconds: dict[str, float]
     total_seconds: float
     results: dict[str, dict[str, dict[str, Any]]]
+
+
+class LstmMetricRow(BaseModel):
+    product: str
+    model: str
+    mae: float
+    rmse: float
+    smape: float
+
+
+class LstmRecursiveMetrics(BaseModel):
+    origins: int
+    horizon: int
+    rows: list[LstmMetricRow]
+
+
+class LstmBenchmarkResponse(BaseModel):
+    """Test-set metrics for the hourly LSTM against the same-hour-last-week baseline (Phase 3)."""
+
+    model_config = ConfigDict(extra="allow")
+
+    generated_at: str
+    data: str
+    splits: dict[str, dict[str, Any]]
+    model: dict[str, Any]
+    baseline: str
+    negative_forecasts: str
+    test_one_step: list[LstmMetricRow]
+    test_24h_recursive: LstmRecursiveMetrics

@@ -23,6 +23,7 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 from . import analytics
 from .config import MAX_UPLOAD_BYTES, Settings, load_settings
 from .forecast_service import ApiError, ForecastService
+from .forecasting.models import MODELS_DIR
 from .forecasting.frequency import FrequencyError, Frequency, detect_frequency
 from .forecasting.io import PRODUCTS, DataValidationError, load_sales_csv
 from .schemas import (
@@ -34,6 +35,7 @@ from .schemas import (
     ForecastRequest,
     ForecastResponse,
     HealthResponse,
+    LstmBenchmarkResponse,
     SeriesResponse,
     SummaryResponse,
     UploadResponse,
@@ -46,6 +48,7 @@ log = logging.getLogger("app")
 STATIC_DIR = FsPath(__file__).resolve().parent / "static"
 BENCHMARK_PATH = STATIC_DIR / "benchmark.json"
 SAMPLE_FORECASTS_PATH = STATIC_DIR / "sample_forecasts.json"
+LSTM_METRICS_PATH = MODELS_DIR / "lstm_metrics.json"
 
 # Room for multipart boundaries and part headers on top of the file itself.
 MULTIPART_OVERHEAD_BYTES = 64 * 1024
@@ -73,6 +76,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         app.state.samples = load_samples(settings.data_dir)
         benchmark = json.loads(BENCHMARK_PATH.read_text())
         app.state.benchmark = benchmark
+        app.state.lstm_benchmark = json.loads(LSTM_METRICS_PATH.read_text())
         app.state.forecasts = ForecastService(
             sample_forecasts=json.loads(SAMPLE_FORECASTS_PATH.read_text()),
             benchmark=benchmark,
@@ -217,6 +221,11 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     @app.get("/benchmark", response_model=BenchmarkResponse)
     def benchmark(request: Request) -> dict[str, Any]:
         return request.app.state.benchmark
+
+    @app.get("/benchmark/lstm", response_model=LstmBenchmarkResponse)
+    def benchmark_lstm(request: Request) -> dict[str, Any]:
+        """Hourly LSTM test-set metrics against seasonal naive (same hour last week)."""
+        return request.app.state.lstm_benchmark
 
     return app
 

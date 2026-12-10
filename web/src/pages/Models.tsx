@@ -4,6 +4,7 @@ import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Too
 import { ArrowDownRight, Info, Trophy } from "lucide-react";
 import { Page, PageHeader } from "@/components/PageHeader";
 import { ErrorState } from "@/components/States";
+import { LstmSection } from "@/components/models/LstmSection";
 import { TooltipCard } from "@/components/charts/ChartTooltip";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -77,7 +78,7 @@ export default function Models() {
     <Page>
       <PageHeader
         title="Model performance"
-        description="Every model backtested on every category of the built-in daily, weekly and monthly data. The figures come straight from the API's benchmark file, including the cases where a model loses to the naive baseline."
+        description="Every model backtested on every category of the built-in daily, weekly and monthly data, plus the hourly LSTM on its held-out test period. The figures come straight from the API's result files, including the cases where a model loses to the naive baseline."
       />
       {q.error ? (
         <ErrorState error={q.error} title="Could not load the benchmark" onRetry={() => q.refetch()} />
@@ -109,6 +110,8 @@ export default function Models() {
             </TabsList>
           </Tabs>
           {analysis.freqs.includes(freq) && <FrequencyView key={freq} freq={freq} bench={q.data} analysis={analysis} />}
+
+          <LstmSection />
 
           <MethodCard bench={q.data} freqs={analysis.freqs} />
         </div>
@@ -428,8 +431,8 @@ function MethodCard({ bench, freqs }: { bench: BenchmarkResponse; freqs: Frequen
           </p>
           <p className="flex gap-2 rounded-xl bg-secondary p-3 text-xs text-muted-foreground">
             <Info className="mt-0.5 size-3.5 shrink-0" />
-            The LSTM only supports hourly data, which is not part of this benchmark. It was evaluated separately on a held-out test
-            period at the end of the hourly file (see notebooks/lstm_train.ipynb). You can still run it on an hourly upload from the Forecast page.
+            The LSTM only supports hourly data, which is not part of this benchmark. Its held-out test results are in the Hourly (LSTM)
+            section above. You can run it on an hourly upload from the Forecast page.
           </p>
         </div>
       </CardContent>

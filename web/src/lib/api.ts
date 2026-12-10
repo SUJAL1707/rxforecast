@@ -142,6 +142,25 @@ export interface BenchmarkResponse {
   results: Record<string, Record<string, BenchmarkProduct>>;
 }
 
+export interface LstmMetricRow {
+  product: Category;
+  model: "LSTM" | "SeasonalNaive168";
+  mae: number;
+  rmse: number;
+  smape: number;
+}
+
+export interface LstmBenchmarkResponse {
+  generated_at: string;
+  data: string;
+  splits: Record<"train" | "val" | "test", { start: string; end: string; hours: number }>;
+  model: { architecture: string; seq_len: number; parameters: number; epochs_run: number; best_epoch: number };
+  baseline: string;
+  negative_forecasts: string;
+  test_one_step: LstmMetricRow[];
+  test_24h_recursive: { origins: number; horizon: number; rows: LstmMetricRow[] };
+}
+
 export class ConfigError extends Error {}
 
 export class ApiError extends Error {
@@ -232,6 +251,7 @@ export const api = {
       body: JSON.stringify(body),
     }),
   benchmark: () => request<BenchmarkResponse>("/benchmark"),
+  lstmBenchmark: () => request<LstmBenchmarkResponse>("/benchmark/lstm"),
   upload: (file: File) => {
     const form = new FormData();
     form.append("file", file);

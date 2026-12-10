@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 
 from app.config import MAX_UPLOAD_BYTES, Settings
 from app.forecasting.io import PRODUCTS, load_sales_csv
-from app.main import BENCHMARK_PATH, SAMPLE_FORECASTS_PATH, create_app
+from app.main import BENCHMARK_PATH, LSTM_METRICS_PATH, SAMPLE_FORECASTS_PATH, create_app
 from app.store import LRUCache, UploadStore
 
 API_DIR = Path(__file__).resolve().parents[1]
@@ -104,6 +104,18 @@ def test_list_datasets(client, data_dir):
 
 def test_benchmark_serves_file(client):
     assert client.get("/benchmark").json() == json.loads(BENCHMARK_PATH.read_text())
+
+
+def test_lstm_benchmark_serves_file(client):
+    res = client.get("/benchmark/lstm")
+    assert res.status_code == 200
+    body = res.json()
+    assert body == json.loads(LSTM_METRICS_PATH.read_text())
+    for rows in (body["test_one_step"], body["test_24h_recursive"]["rows"]):
+        pairs = {(r["product"], r["model"]) for r in rows}
+        assert pairs == {(p, m) for p in PRODUCTS for m in ("LSTM", "SeasonalNaive168")}
+        for r in rows:
+            assert all(np.isfinite(r[k]) and r[k] >= 0 for k in ("mae", "rmse", "smape"))
 
 
 def test_cors_uses_allowed_origins(client):
