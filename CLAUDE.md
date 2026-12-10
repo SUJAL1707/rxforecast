@@ -1,6 +1,6 @@
-# Pharma Sales Forecasting
+# RxForecast
 
-A pharma sales forecasting app being rebuilt as a portfolio project, hosted on free tiers.
+RxForecast is a pharma sales forecasting app being rebuilt as a portfolio project, hosted on free tiers.
 It uses the Kaggle "Pharma sales data" dataset (sales per ATC drug category).
 
 ## Target architecture

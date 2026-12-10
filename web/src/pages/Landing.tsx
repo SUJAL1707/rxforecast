@@ -10,7 +10,7 @@ import { ErrorState } from "@/components/States";
 import { StackedAreaChart } from "@/components/charts/StackedAreaChart";
 import { Swatch } from "@/components/charts/ChartTooltip";
 import { api, CATEGORY_CODES } from "@/lib/api";
-import { CATEGORIES } from "@/lib/catalog";
+import { APP_NAME, CATEGORIES } from "@/lib/catalog";
 import { DEFAULT_DATASET_ID, useDataset } from "@/lib/dataset";
 import { parseApiDate } from "@/lib/dates";
 
@@ -50,7 +50,7 @@ export function Landing() {
             </Badge>
             <h1 className="text-display text-balance">Forecast pharma sales and see which model really wins.</h1>
             <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-balance text-muted-foreground">
-              Explore real pharmacy sales{years ? ` from ${years}` : ""}, forecast each drug category with SARIMA, ETS, Prophet
+              {APP_NAME} lets you explore real pharmacy sales{years ? ` from ${years}` : ""}, forecast each drug category with SARIMA, ETS, Prophet
               and an LSTM, and check every model against a seasonal-naive baseline on held-out data.
             </p>
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">

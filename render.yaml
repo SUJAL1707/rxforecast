@@ -1,7 +1,7 @@
 # Render Blueprint. Free plan, native Python 3.11 runtime, one uvicorn worker.
 services:
   - type: web
-    name: pharma-forecast-api
+    name: rxforecast-api
     runtime: python
     plan: free
     rootDir: api

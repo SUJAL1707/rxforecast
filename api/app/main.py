@@ -86,7 +86,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         yield
 
     app = FastAPI(
-        title="Pharma Sales Forecasting API",
+        title="RxForecast API",
         version="1.0.0",
         description="Sales analytics and forecasts for the Kaggle 'Pharma sales data' format.",
         lifespan=lifespan,

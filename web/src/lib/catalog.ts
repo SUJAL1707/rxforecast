@@ -138,6 +138,8 @@ export const PERIOD_NOUN: Record<Frequency, [string, string]> = {
 
 export const FREQ_ORDER: Frequency[] = ["hourly", "daily", "weekly", "monthly"];
 
+export const APP_NAME = "RxForecast";
+
 export const LINKS = {
   github: "https://github.com/SUJAL1707",
   portfolio: "https://sujal-portfolio-five-jet.vercel.app",

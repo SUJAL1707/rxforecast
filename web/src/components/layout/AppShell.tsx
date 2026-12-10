@@ -4,7 +4,7 @@ import { Github, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useDataset } from "@/lib/dataset";
-import { LINKS } from "@/lib/catalog";
+import { APP_NAME, LINKS } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { DatasetSwitcher } from "./DatasetSwitcher";
 import { Logo } from "./Logo";
@@ -95,7 +95,7 @@ export function AppShell() {
       <footer className="border-t">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
-            Data:{" "}
+            {APP_NAME}. Data:{" "}
             <a href={LINKS.kaggle} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-foreground hover:underline">
               Pharma sales data (Kaggle)
             </a>

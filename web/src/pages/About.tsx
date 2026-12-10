@@ -3,7 +3,7 @@ import { Page, PageHeader } from "@/components/PageHeader";
 import { Swatch } from "@/components/charts/ChartTooltip";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CATEGORIES, LINKS, MODELS } from "@/lib/catalog";
+import { APP_NAME, CATEGORIES, LINKS, MODELS } from "@/lib/catalog";
 
 const STACK = [
   { area: "Frontend", items: "React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Radix), Recharts, TanStack Query, React Router" },
@@ -40,7 +40,7 @@ export default function About() {
     <Page className="max-w-5xl">
       <PageHeader
         title="About this project"
-        description="A portfolio project that rebuilds a pharma sales forecasting app around one idea: show how good the forecasts really are."
+        description={`${APP_NAME} is a portfolio project that rebuilds a pharma sales forecasting app around one idea: show how good the forecasts really are.`}
         actions={
           <>
             <Button variant="outline" asChild>

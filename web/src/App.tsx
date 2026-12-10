@@ -7,6 +7,7 @@ import { ServerGate } from "@/components/layout/ServerGate";
 import { Page } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
+import { APP_NAME } from "@/lib/catalog";
 import { DatasetProvider } from "@/lib/dataset";
 import { ThemeProvider } from "@/lib/theme";
 import { Landing } from "@/pages/Landing";
@@ -37,6 +38,23 @@ function ScrollToTop() {
   return null;
 }
 
+const PAGE_TITLES: Record<string, string> = {
+  "/dashboard": "Dashboard",
+  "/forecast": "Forecast",
+  "/models": "Model performance",
+  "/upload": "Upload data",
+  "/about": "About",
+};
+
+function DocumentTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const page = pathname === "/" ? null : (PAGE_TITLES[pathname.replace(/\/+$/, "")] ?? "Page not found");
+    document.title = page ? `${page} · ${APP_NAME}` : `${APP_NAME} · Pharma sales forecasting`;
+  }, [pathname]);
+  return null;
+}
+
 function PageFallback() {
   return (
     <Page>
@@ -56,6 +74,7 @@ export function App() {
             <DatasetProvider>
               <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                 <ScrollToTop />
+                <DocumentTitle />
                 <Suspense fallback={<PageFallback />}>
                   <Routes>
                     <Route element={<AppShell />}>

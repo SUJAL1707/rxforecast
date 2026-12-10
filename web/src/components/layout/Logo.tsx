@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 export function LogoMark({ className }: { className?: string }) {
@@ -20,7 +21,7 @@ export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
-      <span className="text-[15px] font-semibold tracking-tight">Pharma Forecast</span>
+      <span className="text-[15px] font-semibold tracking-tight">{APP_NAME}</span>
     </span>
   );
 }
