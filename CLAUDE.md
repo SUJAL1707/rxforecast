@@ -28,6 +28,9 @@ exist. Delete each one only after its replacement works.
    The LSTM is served through ONNX Runtime.
 5. **No file paths built from user input.** Model and data files are chosen from a fixed
    allowlist keyed by validated identifiers, never by joining request strings into a path.
+6. **No AI attribution in commits or PRs.** Commit messages and pull request descriptions never
+   contain `Co-Authored-By` trailers, "Generated with Claude Code" lines or `Claude-Session`
+   trailers. `.claude/settings.json` turns this attribution off.
 
 ## Phases
 
