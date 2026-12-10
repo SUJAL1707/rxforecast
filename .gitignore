@@ -19,3 +19,4 @@ dist/
 # OS
 .DS_Store
 .pytest_cache/
+web/.vite/
