@@ -25,6 +25,8 @@ jobs:
             api/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+      - name: README results match the benchmark files
+        run: python ../scripts/readme_results.py --check
 
   web:
     name: Web lint and build (Node 20)
