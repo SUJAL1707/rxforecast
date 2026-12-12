@@ -2,7 +2,9 @@
 
 Forecast pharmacy sales for eight ATC drug categories and see which model really beats a naive baseline on data it has never seen.
 
-**Live demo:** _coming soon_
+**Live demo:** [rxforecast.vercel.app](https://rxforecast.vercel.app) · API docs: [rxforecast-api-xn34.onrender.com/docs](https://rxforecast-api-xn34.onrender.com/docs)
+
+The API runs on Render's free tier. If it has been idle, the first visit shows a waking-up screen for up to a minute.
 
 [![CI](https://github.com/SUJAL1707/rxforecast/actions/workflows/ci.yml/badge.svg)](https://github.com/SUJAL1707/rxforecast/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
